@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | Data Analyst</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- GSAP for smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0a0a0a',
+                            surface: '#171717',
+                            surfaceLight: '#262626',
+                            primary: '#8b5cf6', // Vibrant Purple
+                            secondary: '#10b981', // Vibrant Green
+                            accent: '#f43f5e', // Vibrant Rose
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #f3f4f6;
+            overflow-x: hidden;
+            cursor: none; /* Hide default cursor to show our custom canvas cursor */
+        }
+
+        /* Prevent cursor hiding on touch devices */
+        @media (hover: none) and (pointer: coarse) {
+            body { cursor: auto; }
+            #neon-cursor { display: none; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #262626; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8b5cf6; }
+
+        /* Glassmorphism utility */
+        .glass {
+            background: rgba(23, 23, 23, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #8b5cf6, #f43f5e);
+        }
+        
+        .text-gradient-alt {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #10b981, #3b82f6);
+        }
+
+        /* Project Card Hover Effect */
+        .project-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+            border-color: rgba(139, 92, 246, 0.5); 
+        }
+
+        /* Skill Card Hover */
+        .skill-card {
+            transition: all 0.3s ease;
+        }
+        .skill-card:hover {
+            transform: translateY(-5px);
+            background: rgba(38, 38, 38, 0.9);
+        }
+
+        /* Neon Glow Utility */
+        .glow-primary { box-shadow: 0 0 15px rgba(139, 92, 246, 0.5); }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-brand-primary selection:text-white">
+
+    <!-- Background Elements -->
+    <div class="fixed inset-0 w-full h-full z-[-1] overflow-hidden pointer-events-none">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-brand-primary/20 rounded-full mix-blend-screen filter blur-3xl opacity-30 animate-blob will-change-transform"></div>
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-brand-accent/20 rounded-full mix-blend-screen filter blur-3xl opacity-30 animate-blob animation-delay-2000 will-change-transform"></div>
+        <div class="absolute -bottom-32 left-1/2 w-96 h-96 bg-brand-secondary/20 rounded-full mix-blend-screen filter blur-3xl opacity-30 animate-blob animation-delay-4000 will-change-transform"></div>
+    </div>
+
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="glass rounded-2xl flex items-center justify-between px-6 py-3">
+                <a href="#" class="text-2xl font-display font-bold tracking-tighter">
+                    <span class="text-white">Aayush</span><span class="text-brand-primary">.DataLab</span>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-2 group">
+                    <a href="#about" class="px-4 py-2 rounded-xl text-gray-300 hover:text-white transition-all duration-300 text-sm font-semibold tracking-wide hover:scale-110 group-hover:opacity-40 group-hover:blur-[2px] hover:!opacity-100 hover:!blur-none hover:bg-white/5 hover:backdrop-blur-md">About</a>
+                    <a href="#skills" class="px-4 py-2 rounded-xl text-gray-300 hover:text-white transition-all duration-300 text-sm font-semibold tracking-wide hover:scale-110 group-hover:opacity-40 group-hover:blur-[2px] hover:!opacity-100 hover:!blur-none hover:bg-white/5 hover:backdrop-blur-md">Skills</a>
+                    <a href="#projects" class="px-4 py-2 rounded-xl text-gray-300 hover:text-white transition-all duration-300 text-sm font-semibold tracking-wide hover:scale-110 group-hover:opacity-40 group-hover:blur-[2px] hover:!opacity-100 hover:!blur-none hover:bg-white/5 hover:backdrop-blur-md">Projects</a>
+                </div>
+
+                <!-- Contact Button -->
+                <div class="hidden md:block">
+                    <a href="#contact" class="px-5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white font-medium hover:bg-brand-primary hover:border-brand-primary transition-all duration-300 hover:shadow-[0_0_25px_rgba(139,92,246,0.5)] hover:scale-110 hover:backdrop-blur-xl inline-flex items-center">
+                        Let's Talk <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-gray-300 hover:text-white" id="mobile-menu-btn">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-brand-dark/95 glass z-40 transform translate-x-full transition-transform duration-300 flex flex-col items-center justify-center space-y-8 md:hidden">
+            <button id="close-menu-btn" class="absolute top-8 right-8 text-white text-2xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <a href="#about" class="mobile-link text-3xl font-display font-bold text-white hover:text-brand-primary transition-colors">About</a>
+            <a href="#skills" class="mobile-link text-3xl font-display font-bold text-white hover:text-brand-primary transition-colors">Skills</a>
+            <a href="#projects" class="mobile-link text-3xl font-display font-bold text-white hover:text-brand-primary transition-colors">Projects</a>
+            <a href="#contact" class="mobile-link mt-8 px-8 py-3 rounded-xl bg-brand-primary text-white font-medium">Contact Me</a>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-6 relative scroll-mt-20">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <!-- Hero Content -->
+            <div class="space-y-8 z-10 gs-reveal">
+                <div class="inline-block px-4 py-1.5 rounded-full glass border border-white/10 text-sm font-medium text-brand-secondary mb-4">
+                    <i class="fa-solid fa-circle-dot text-xs mr-2 animate-pulse"></i> Available for Hire
+                </div>
+                <h1 class="text-5xl md:text-7xl font-display font-bold leading-tight">
+                    Hi, I'm <br/>
+                    <span class="text-gradient">Aayush Dwivedi</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-400 max-w-lg font-light leading-relaxed">
+                    Transforming raw data into actionable insights. Specialized in SQL, Power BI, and Advanced Excel to drive business decisions.
+                </p>
+                
+                <div class="flex flex-wrap gap-4 pt-4 items-center">
+                    <a href="#projects" class="px-8 py-4 rounded-xl bg-brand-primary text-white font-semibold hover:bg-purple-600 transition-all duration-300 shadow-lg hover:shadow-[0_0_30px_rgba(139,92,246,0.6)] hover:scale-105 hover:backdrop-blur-xl flex items-center group">
+                        View Projects <i class="fa-solid fa-arrow-down ml-3 group-hover:translate-y-1 transition-transform"></i>
+                    </a>
+                    <div class="flex space-x-3 items-center ml-4 group">
+                        <a href="https://www.linkedin.com/in/aayush-dwivedi-b61175287" target="_blank" rel="noopener noreferrer" data-cursor-color="0, 119, 181" class="w-14 h-14 rounded-full glass flex items-center justify-center text-gray-400 hover:text-[#0A66C2] hover:border-[#0A66C2] transition-all duration-300 hover:scale-110 hover:shadow-[0_0_20px_rgba(10,102,194,0.4)] hover:bg-white/10 group-hover:opacity-40 group-hover:blur-[2px] hover:!opacity-100 hover:!blur-none">
+                            <i class="fa-brands fa-linkedin-in text-xl"></i>
+                        </a>
+                        <a href="https://github.com/AayushDwivedi15" target="_blank" rel="noopener noreferrer" class="w-14 h-14 rounded-full glass flex items-center justify-center text-gray-400 hover:text-white hover:border-brand-primary transition-all duration-300 hover:scale-110 hover:shadow-[0_0_20px_rgba(139,92,246,0.4)] hover:bg-white/10 group-hover:opacity-40 group-hover:blur-[2px] hover:!opacity-100 hover:!blur-none">
+                            <i class="fa-brands fa-github text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Abstract Visual -->
+            <div class="relative hidden lg:flex justify-center items-center gs-reveal h-[500px]">
+                <div class="relative w-full h-full animate-float">
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full bg-brand-surface border border-white/10 flex items-center justify-center shadow-[0_0_50px_rgba(139,92,246,0.3)] z-20 glass">
+                        <i class="fa-solid fa-database text-4xl text-brand-primary"></i>
+                    </div>
+                    <div class="absolute top-1/4 left-1/4 w-16 h-16 rounded-2xl bg-brand-surfaceLight flex items-center justify-center border border-white/5 transform -rotate-12 shadow-lg glass">
+                        <i class="fa-solid fa-table text-2xl text-green-400"></i>
+                    </div>
+                    <div class="absolute bottom-1/4 right-1/4 w-20 h-20 rounded-2xl bg-brand-surfaceLight flex items-center justify-center border border-white/5 transform rotate-12 shadow-lg glass">
+                        <i class="fa-solid fa-chart-pie text-3xl text-yellow-400"></i>
+                    </div>
+                    <div class="absolute top-1/3 right-1/4 w-14 h-14 rounded-full bg-brand-surfaceLight flex items-center justify-center border border-white/5 shadow-lg glass">
+                        <i class="fa-solid fa-code text-xl text-brand-accent"></i>
+                    </div>
+                    <svg class="absolute inset-0 w-full h-full z-10 pointer-events-none" style="opacity: 0.3;">
+                        <path d="M150,150 Q 250,250 350,150" stroke="#8b5cf6" stroke-width="2" fill="none" stroke-dasharray="5,5" />
+                        <path d="M350,350 Q 250,250 150,350" stroke="#10b981" stroke-width="2" fill="none" stroke-dasharray="5,5" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-gray-500 hover:text-white transition-colors">
+                <i class="fa-solid fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 px-6 relative scroll-mt-20">
+        <div class="max-w-7xl mx-auto gs-reveal">
+            <div class="flex flex-col items-center gap-12 text-center max-w-4xl mx-auto">
+                <div class="w-full space-y-6">
+                    <h2 class="text-3xl md:text-5xl font-display font-bold">About <span class="text-gradient">Me</span></h2>
+                    <p class="text-gray-400 text-lg md:text-xl leading-relaxed font-light">
+                        Commerce graduate (DU) combining a solid foundation in business operations and finance with modern technical skills in Power BI, Advanced Excel, SQL, and Python. Passionate about leveraging data-driven approaches to solve financial and business problems. Certified in Power BI and Python, with practical project experience in data visualization, regression modeling, and statistical analysis. Eager to contribute as a Data Analyst, Business Analyst, Financial Analyst, or Operations Analyst.
+                    </p>
+                    
+                    <div class="pt-8 flex flex-col sm:flex-row gap-6 justify-center w-full max-w-2xl mx-auto">
+                        <!-- Projects Button -->
+                        <a href="#projects" data-cursor-color="139, 92, 246" class="glass px-8 py-6 rounded-xl border border-white/5 text-center shadow-lg sm:w-1/2 cursor-pointer hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(139,92,246,0.2)] hover:border-brand-primary/50 transition-all duration-300 group block relative z-10">
+                            <h4 class="text-4xl font-bold text-white mb-2 group-hover:text-brand-primary transition-colors duration-300"><i class="fa-solid fa-laptop-code text-brand-primary text-2xl mr-2 group-hover:scale-110 transition-transform"></i>10+</h4>
+                            <p class="text-sm text-gray-400 group-hover:text-white font-semibold tracking-wider uppercase transition-colors duration-300">Practical Projects</p>
+                        </a>
+                        
+                        <!-- Skills Button -->
+                        <a href="#skills" data-cursor-color="16, 185, 129" class="glass px-8 py-6 rounded-xl border border-white/5 text-center shadow-lg sm:w-1/2 cursor-pointer hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(16,185,129,0.2)] hover:border-brand-secondary/50 transition-all duration-300 group block relative z-10">
+                            <h4 class="text-4xl font-bold text-white mb-2 group-hover:text-brand-secondary transition-colors duration-300"><i class="fa-solid fa-certificate text-brand-secondary text-2xl mr-2 group-hover:scale-110 transition-transform"></i>7+</h4>
+                            <p class="text-sm text-gray-400 group-hover:text-white font-semibold tracking-wider uppercase transition-colors duration-300">Certifications</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-24 px-6 relative scroll-mt-20 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16 gs-reveal">
+                <h2 class="text-3xl md:text-5xl font-display font-bold">Technical <span class="text-gradient">Skills</span></h2>
+                <p class="text-gray-400 mt-4 max-w-2xl">A comprehensive toolkit spanning databases, visualization, and programming.</p>
+            </div>
+
+            <!-- Skills Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 gs-reveal">
+                <!-- Power BI -->
+                <div onclick="openSkillModal('powerbi')" data-cursor-color="250, 204, 21" class="skill-card glass p-6 rounded-2xl border border-white/5 cursor-pointer flex flex-col items-center text-center hover:border-yellow-400/50">
+                    <i class="fa-solid fa-chart-column text-5xl text-yellow-400 mb-4"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">Power BI</h3>
+                    <p class="text-sm text-gray-400">Dashboards & DAX</p>
+                </div>
+
+                <!-- SQL -->
+                <div onclick="openSkillModal('sql')" data-cursor-color="59, 130, 246" class="skill-card glass p-6 rounded-2xl border border-white/5 cursor-pointer flex flex-col items-center text-center hover:border-blue-400/50">
+                    <i class="fa-solid fa-database text-5xl text-blue-400 mb-4"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">SQL</h3>
+                    <p class="text-sm text-gray-400">Queries & Optimization</p>
+                </div>
+
+                <!-- Excel -->
+                <div onclick="openSkillModal('excel')" data-cursor-color="34, 197, 94" class="skill-card glass p-6 rounded-2xl border border-white/5 cursor-pointer flex flex-col items-center text-center hover:border-green-400/50">
+                    <i class="fa-solid fa-file-excel text-5xl text-green-500 mb-4"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">Advanced Excel</h3>
+                    <p class="text-sm text-gray-400">Formulas & Pivot Tables</p>
+                </div>
+
+                <!-- Python -->
+                <div onclick="openSkillModal('python')" data-cursor-color="244, 63, 94" class="skill-card glass p-6 rounded-2xl border border-white/5 cursor-pointer flex flex-col items-center text-center hover:border-brand-accent/50">
+                    <i class="fa-brands fa-python text-5xl text-brand-accent mb-4"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">Python</h3>
+                    <p class="text-sm text-gray-400">Pandas & Visualization</p>
+                </div>
+            </div>
+
+            <!-- Extra Skills with Confetti/Popout -->
+            <div class="relative group cursor-pointer inline-block mt-12 gs-reveal">
+                <div class="glass px-6 py-3 rounded-xl border border-white/10 z-20 relative flex items-center gap-2 group-hover:bg-white/5 group-hover:scale-95 group-hover:shadow-[0_0_25px_rgba(139,92,246,0.5)] group-hover:border-brand-primary/60 transition-all duration-300">
+                    <i class="fa-solid fa-plus text-brand-primary group-hover:rotate-90 transition-transform duration-300"></i> Extra Skills
+                </div>
+                
+                <!-- Popout App Icons (Adobe Premiere & CapCut) -->
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:translate-y-12 group-hover:-translate-x-12 group-hover:opacity-100 transition-all duration-500 z-10 w-11 h-11 bg-[#00005C] rounded-xl shadow-[0_0_20px_rgba(153,153,255,0.4)] flex items-center justify-center border border-[#9999FF]/50 overflow-hidden">
+                    <!-- Adobe Premiere Pro Logo -->
+                    <img src="https://api.iconify.design/logos:adobe-premiere.svg" alt="Adobe Premiere Pro" class="w-7 h-7" onerror="this.outerHTML='<span class=\'text-[#9999FF] font-bold text-lg leading-none mt-1\'>Pr</span>'">
+                </div>
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:translate-y-12 group-hover:translate-x-12 group-hover:opacity-100 transition-all duration-500 z-10 w-11 h-11 bg-black rounded-xl shadow-[0_0_20px_rgba(255,255,255,0.2)] flex items-center justify-center border border-white/20 overflow-hidden">
+                    <!-- CapCut Logo -->
+                    <img src="https://api.iconify.design/simple-icons:capcut.svg?color=%23ffffff" alt="CapCut" class="w-6 h-6" onerror="this.outerHTML='<span class=\'text-white font-bold text-sm leading-none\'>CC</span>'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-24 px-6 relative scroll-mt-20 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16 gs-reveal">
+                <h2 class="text-3xl md:text-5xl font-display font-bold">Featured <span class="text-gradient">Projects</span></h2>
+                <p class="text-gray-400 mt-4 max-w-2xl">Real-world applications of data analysis driving business insights.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Power BI Projects -->
+                <a href="https://github.com/AayushDwivedi15/Power-BI-Projects-.git" target="_blank" data-cursor-color="250, 204, 21" class="project-card block glass rounded-2xl overflow-hidden border border-white/5 gs-reveal group cursor-pointer">
+                    <div class="h-48 bg-gray-800 relative project-image-container flex items-center justify-center bg-gradient-to-br from-yellow-900/50 to-black">
+                        <i class="fa-solid fa-chart-pie text-6xl text-yellow-400/50 project-image group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex gap-2 mb-3">
+                            <span class="px-2 py-1 text-xs rounded bg-yellow-500/20 text-yellow-300">Power BI</span>
+                            <span class="px-2 py-1 text-xs rounded bg-white/10 text-gray-300">DAX</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-white group-hover:text-yellow-400 transition-colors duration-300">Power BI Projects</h3>
+                        <p class="text-gray-400 text-sm mb-4">Interactive dashboards designed to track KPIs, analyze sales trends, and provide actionable business intelligence.</p>
+                        <span class="text-brand-primary group-hover:text-brand-secondary transition-colors text-sm font-medium flex items-center">View Case Study <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i></span>
+                    </div>
+                </a>
+
+                <!-- SQL Projects -->
+                <a href="https://github.com/AayushDwivedi15/SQL-Projects.git" target="_blank" data-cursor-color="59, 130, 246" class="project-card block glass rounded-2xl overflow-hidden border border-white/5 gs-reveal group cursor-pointer">
+                    <div class="h-48 bg-gray-800 relative project-image-container flex items-center justify-center bg-gradient-to-br from-blue-900/50 to-black">
+                        <i class="fa-solid fa-server text-6xl text-blue-400/50 project-image group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex gap-2 mb-3">
+                            <span class="px-2 py-1 text-xs rounded bg-blue-500/20 text-blue-300">SQL</span>
+                            <span class="px-2 py-1 text-xs rounded bg-white/10 text-gray-300">Analysis</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-white group-hover:text-blue-400 transition-colors duration-300">SQL Projects</h3>
+                        <p class="text-gray-400 text-sm mb-4">Complex database querying, customer segmentation (RFM), and data extraction to optimize operational workflows.</p>
+                        <span class="text-brand-primary group-hover:text-brand-secondary transition-colors text-sm font-medium flex items-center">View Case Study <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i></span>
+                    </div>
+                </a>
+
+                <!-- Excel Projects -->
+                <a href="https://github.com/AayushDwivedi15/Excel-Projects.git" target="_blank" data-cursor-color="34, 197, 94" class="project-card block glass rounded-2xl overflow-hidden border border-white/5 gs-reveal group cursor-pointer">
+                    <div class="h-48 bg-gray-800 relative project-image-container flex items-center justify-center bg-gradient-to-br from-green-900/50 to-black">
+                        <i class="fa-solid fa-table-list text-6xl text-green-400/50 project-image group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex gap-2 mb-3">
+                            <span class="px-2 py-1 text-xs rounded bg-green-500/20 text-green-300">Excel</span>
+                            <span class="px-2 py-1 text-xs rounded bg-white/10 text-gray-300">Modeling</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-white group-hover:text-green-400 transition-colors duration-300">Excel Projects</h3>
+                        <p class="text-gray-400 text-sm mb-4">Advanced financial modeling, dynamic pivot tables, and automated reporting frameworks for internal stakeholders.</p>
+                        <span class="text-brand-primary group-hover:text-brand-secondary transition-colors text-sm font-medium flex items-center">View Case Study <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 px-6 relative scroll-mt-20 border-t border-white/5">
+        <div class="max-w-4xl mx-auto text-center gs-reveal">
+            <h2 class="text-3xl md:text-5xl font-display font-bold mb-6">Let's <span class="text-gradient">Connect</span></h2>
+            <p class="text-gray-400 text-lg mb-10 font-light leading-relaxed">
+                I'm currently looking for new opportunities as a Data Analyst. Whether you have a question, a project proposal, or just want to say hi, my inbox is always open!
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <!-- Replace with your actual email address -->
+                <a href="mailto:dwivediaayush66@gmail.com" data-cursor-color="139, 92, 246" class="px-8 py-4 rounded-xl bg-brand-primary text-white font-semibold hover:bg-purple-600 transition-all duration-300 shadow-lg hover:shadow-[0_0_30px_rgba(139,92,246,0.6)] hover:scale-105 hover:backdrop-blur-xl flex items-center group w-full sm:w-auto justify-center">
+                    <i class="fa-solid fa-envelope mr-3 group-hover:scale-110 transition-transform"></i> Email Me
+                </a>
+                
+                <a href="https://www.linkedin.com/in/aayush-dwivedi-b61175287" target="_blank" rel="noopener noreferrer" data-cursor-color="10, 102, 194" class="px-8 py-4 rounded-xl glass border border-white/10 text-white font-semibold hover:bg-white/10 transition-all duration-300 hover:shadow-[0_0_30px_rgba(10,102,194,0.4)] hover:border-[#0A66C2]/50 hover:scale-105 flex items-center group w-full sm:w-auto justify-center">
+                    <i class="fa-brands fa-linkedin text-[#0A66C2] text-xl mr-3 group-hover:scale-110 transition-transform"></i> LinkedIn
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-white/10 bg-brand-dark py-12 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0 text-center md:text-left">
+                <a href="#" class="text-xl font-display font-bold tracking-tighter">
+                    <span class="text-white">Aayush</span><span class="text-brand-primary">.DataLab</span>
+                </a>
+                <p class="text-gray-500 text-sm mt-2">© 2024. All rights reserved.</p>
+            </div>
+            <div class="flex space-x-6 group">
+                <a href="https://github.com/AayushDwivedi15" target="_blank" rel="noopener noreferrer" class="p-2 rounded-full text-gray-400 hover:text-white transition-all duration-300 hover:scale-125 hover:bg-white/10 hover:shadow-[0_0_15px_rgba(255,255,255,0.2)] group-hover:opacity-40 group-hover:blur-[2px] hover:!opacity-100 hover:!blur-none"><i class="fa-brands fa-github text-xl"></i></a>
+                <a href="https://www.linkedin.com/in/aayush-dwivedi-b61175287" target="_blank" rel="noopener noreferrer" class="p-2 rounded-full text-gray-400 hover:text-[#0A66C2] transition-all duration-300 hover:scale-125 hover:bg-white/10 hover:shadow-[0_0_15px_rgba(10,102,194,0.4)] group-hover:opacity-40 group-hover:blur-[2px] hover:!opacity-100 hover:!blur-none"><i class="fa-brands fa-linkedin text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Skill Modal -->
+    <div id="skill-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-6 pointer-events-none">
+        <div id="skill-modal-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm opacity-0 transition-opacity duration-300 pointer-events-auto"></div>
+        <div id="skill-modal-content" class="glass relative max-w-md w-full max-h-[90vh] overflow-y-auto rounded-3xl p-6 sm:p-8 border border-white/10 shadow-[0_0_50px_rgba(139,92,246,0.15)] transform scale-95 opacity-0 transition-all duration-300 ease-out z-10 flex flex-col items-center text-center pointer-events-auto">
+            <button onclick="closeSkillModal()" class="absolute top-4 right-4 sm:top-6 sm:right-6 text-gray-400 hover:text-white transition-colors w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 hover:rotate-90 transform duration-200 z-20">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-icon-container" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-brand-surfaceLight flex items-center justify-center mb-4 sm:mb-6 shadow-lg border border-white/5 mt-4 sm:mt-0">
+                <i id="modal-icon" class="fa-solid text-3xl sm:text-4xl"></i>
+            </div>
+            <h3 id="modal-title" class="text-2xl sm:text-3xl font-display font-bold mb-3 sm:mb-4 text-white">Skill Title</h3>
+            <div class="w-12 h-1 bg-gradient-to-r from-brand-primary to-brand-accent rounded-full mb-4 sm:mb-6"></div>
+            <p id="modal-desc" class="text-gray-300 text-sm sm:text-base leading-relaxed font-light mb-6">Description</p>
+            <div id="modal-certs-container" class="w-full text-left bg-black/30 p-4 sm:p-5 rounded-xl border border-white/5 hidden">
+                <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3 sm:mb-4 flex items-center">
+                    <i class="fa-solid fa-award mr-2 text-brand-primary"></i> Certifications
+                </h4>
+                <ul id="modal-certs" class="space-y-3 text-xs sm:text-sm text-gray-300 font-light"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Canvas Cursor -->
+    <canvas id="neon-cursor" class="fixed inset-0 pointer-events-none z-[9999]"></canvas>
+    
+    <script>
+        // 1. SKILL DATA (Including Certifications)
+        const skillData = {
+            'sql': {
+                title: 'SQL',
+                icon: 'fa-solid fa-database text-blue-400',
+                colorClass: 'text-blue-400',
+                desc: 'Proficient in writing complex queries to extract, clean, and manipulate large datasets. Highly experienced in utilizing window functions, CTEs, and aggregations to uncover deep business insights.',
+                certs: ['SQL for Data Science, University of California, Davis, 05/25']
+            },
+            'powerbi': {
+                title: 'Power BI',
+                icon: 'fa-solid fa-chart-column text-yellow-400',
+                colorClass: 'text-yellow-400',
+                desc: 'Expert in designing interactive dashboards. Skilled in robust data modeling, crafting complex DAX measures, and transforming raw data into automated business intelligence.',
+                certs: [
+                    'Microsoft Power BI Data Analyst, Harnessing the Power of Data with Power BI, Microsoft, 05/25',
+                    'Microsoft Power BI Data Analyst, Extract, Transform and Load Data in Power BI, Microsoft, 05/25',
+                    'Microsoft Power BI Data Analyst, Data Modeling in Power BI, Microsoft, 05/25',
+                    'Data Analysis and Visualization with Power BI, Microsoft, 05/25',
+                    'Creative Designing in Power BI, Microsoft, 05/25'
+                ]
+            },
+            'excel': {
+                title: 'Advanced Excel',
+                icon: 'fa-solid fa-file-excel text-green-500',
+                colorClass: 'text-green-500',
+                desc: 'Advanced knowledge of spreadsheet manipulation. Proficient in dynamic arrays, Pivot Tables, Power Query for ETL processes, and intricate nested formulas for financial models.',
+                certs: ['Microsoft Excel - Excel from Beginner to Advanced, Microsoft, 05/25']
+            },
+            'python': {
+                title: 'Python',
+                icon: 'fa-brands fa-python text-brand-accent',
+                colorClass: 'text-brand-accent',
+                desc: 'Strong foundational knowledge of Python. Adept at using Pandas and NumPy for extensive data wrangling, alongside Matplotlib and Seaborn for exploratory data visualization.',
+                certs: ['Python for Data Science, AI & Development, IBM, 05/25']
+            }
+        };
+
+        // 2. MODAL LOGIC
+        const modal = document.getElementById('skill-modal');
+        const modalBackdrop = document.getElementById('skill-modal-backdrop');
+        const modalContent = document.getElementById('skill-modal-content');
+
+        function openSkillModal(skillKey) {
+            const data = skillData[skillKey];
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-icon').className = data.icon + ' text-4xl';
+            document.getElementById('modal-desc').innerText = data.desc;
+
+            const certsContainer = document.getElementById('modal-certs-container');
+            const certsList = document.getElementById('modal-certs');
+            
+            if (data.certs && data.certs.length > 0) {
+                certsList.innerHTML = data.certs.map(cert => `
+                    <li class="flex items-start">
+                        <i class="fa-solid fa-check-circle mt-[3px] mr-3 ${data.colorClass} text-xs"></i>
+                        <span class="leading-relaxed">${cert}</span>
+                    </li>
+                `).join('');
+                certsContainer.classList.remove('hidden');
+            } else {
+                certsContainer.classList.add('hidden');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            void modal.offsetWidth; // Reflow
+            modalBackdrop.classList.remove('opacity-0');
+            modalBackdrop.classList.add('opacity-100');
+            modalContent.classList.remove('scale-95', 'opacity-0');
+            modalContent.classList.add('scale-100', 'opacity-100');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSkillModal() {
+            modalBackdrop.classList.remove('opacity-100');
+            modalBackdrop.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        modalBackdrop.addEventListener('click', closeSkillModal);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeSkillModal();
+            }
+        });
+
+        // 3. MOBILE MENU
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const closeBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('translate-x-full');
+            document.body.style.overflow = mobileMenu.classList.contains('translate-x-full') ? '' : 'hidden';
+        }
+        mobileBtn.addEventListener('click', toggleMenu);
+        closeBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // 4. NAVBAR SCROLL EFFECT
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-brand-dark/80', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-white/10');
+            } else {
+                navbar.classList.remove('bg-brand-dark/80', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-white/10');
+            }
+        });
+
+        // 5. GSAP ANIMATIONS
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+            document.querySelectorAll('.gs-reveal').forEach((elem) => {
+                gsap.fromTo(elem, 
+                    { y: 50, opacity: 0 },
+                    {
+                        y: 0, opacity: 1, duration: 1, ease: "power3.out",
+                        scrollTrigger: { trigger: elem, start: "top 85%", toggleActions: "play none none reverse" }
+                    }
+                );
+            });
+            gsap.fromTo(".project-card",
+                { y: 50, opacity: 0 },
+                {
+                    y: 0, opacity: 1, duration: 0.8, stagger: 0.2, ease: "power2.out",
+                    scrollTrigger: { trigger: "#projects", start: "top 75%" }
+                }
+            );
+        });
+
+        // 6. CUSTOM CANVAS NEON CURSOR (Dot with tail only on movement)
+        const canvas = document.getElementById('neon-cursor');
+        const ctx = canvas.getContext('2d');
+        
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+
+        window.addEventListener('resize', () => {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        });
+
+        let mouse = { x: width / 2, y: height / 2 };
+        let points = [];
+        const numPoints = 15; // Length of tail
+        
+        let currentColor = { r: 139, g: 92, b: 246 }; // Default Purple
+        let targetColor = { r: 139, g: 92, b: 246 };
+
+        for (let i = 0; i < numPoints; i++) points.push({ x: mouse.x, y: mouse.y });
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+
+            // Hover Color Detection
+            const hoverElement = e.target.closest('[data-cursor-color]');
+            if (hoverElement) {
+                const colorStr = hoverElement.getAttribute('data-cursor-color');
+                const [r, g, b] = colorStr.split(',').map(Number);
+                targetColor = { r, g, b };
+            } else {
+                targetColor = { r: 139, g: 92, b: 246 }; // Back to purple
+            }
+        });
+
+        function lerp(start, end, factor) { return start + (end - start) * factor; }
+
+        function animateCursor() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Color interpolation
+            currentColor.r = lerp(currentColor.r, targetColor.r, 0.1);
+            currentColor.g = lerp(currentColor.g, targetColor.g, 0.1);
+            currentColor.b = lerp(currentColor.b, targetColor.b, 0.1);
+
+            const r = Math.round(currentColor.r);
+            const g = Math.round(currentColor.g);
+            const b = Math.round(currentColor.b);
+
+            // Head follows mouse
+            points[0].x = lerp(points[0].x, mouse.x, 0.4);
+            points[0].y = lerp(points[0].y, mouse.y, 0.4);
+
+            // Tail follows head
+            for (let i = 1; i < numPoints; i++) {
+                points[i].x = lerp(points[i].x, points[i - 1].x, 0.4);
+                points[i].y = lerp(points[i].y, points[i - 1].y, 0.4);
+            }
+
+            // Check how far mouse has moved
+            const dx = points[0].x - points[numPoints - 1].x;
+            const dy = points[0].y - points[numPoints - 1].y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            
+            // OPTIMIZATION: Removed heavy shadowBlur which causes lag. 
+            // Simulated glow with semi-transparent outer layers instead for 60FPS smoothness!
+            ctx.shadowBlur = 0; 
+            
+            // Only draw tail if moving
+            if (distance > 1) {
+                // Simulated glow layer for the tail
+                ctx.beginPath();
+                ctx.moveTo(points[0].x, points[0].y);
+                for (let i = 1; i < numPoints; i++) ctx.lineTo(points[i].x, points[i].y);
+                ctx.lineWidth = 8;
+                ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.2)`;
+                ctx.stroke();
+
+                // Core tail layer
+                ctx.beginPath();
+                ctx.moveTo(points[0].x, points[0].y);
+                for (let i = 1; i < numPoints; i++) ctx.lineTo(points[i].x, points[i].y);
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.8)`;
+                ctx.stroke();
+            }
+
+            // Simulated glow layer for the dot
+            ctx.beginPath();
+            ctx.arc(points[0].x, points[0].y, 10, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${r}, ${g}, ${b}, 0.3)`;
+            ctx.fill();
+
+            // Core glowing dot layer
+            ctx.beginPath();
+            ctx.arc(points[0].x, points[0].y, 4, 0, Math.PI * 2);
+            ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
+            ctx.fill();
+
+            requestAnimationFrame(animateCursor);
+        }
+
+        animateCursor();
+    </script>
+</body>
+</html>
