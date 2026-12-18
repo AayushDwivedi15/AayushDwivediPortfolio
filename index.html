@@ -31,12 +31,12 @@
                     },
                     colors: {
                         brand: {
-                            dark: '#0a0a0a',
-                            surface: '#171717',
-                            surfaceLight: '#262626',
-                            primary: '#8b5cf6', // Vibrant Purple
-                            secondary: '#10b981', // Vibrant Green
-                            accent: '#f43f5e', // Vibrant Rose
+                            dark: '#080d14',       // Midnight Winter Night
+                            surface: '#111827',    // Deep Slate Surface
+                            surfaceLight: '#1f2937',
+                            primary: '#ef4444',    // Festive Crimson Red
+                            secondary: '#10b981',  // Evergreen Pine
+                            accent: '#fbbf24',     // Warm Holiday Gold
                         }
                     },
                     animation: {
@@ -62,7 +62,7 @@
 
     <style>
         body {
-            background-color: #0a0a0a;
+            background-color: #080d14;
             color: #f3f4f6;
             overflow-x: hidden;
             cursor: none; /* Hide default cursor to show our custom canvas cursor */
@@ -76,31 +76,31 @@
 
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #0a0a0a; }
-        ::-webkit-scrollbar-thumb { background: #262626; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #8b5cf6; }
+        ::-webkit-scrollbar-track { background: #080d14; }
+        ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ef4444; }
 
-        /* Glassmorphism utility */
+        /* Glassmorphism utility with frosty winter tint */
         .glass {
-            background: rgba(23, 23, 23, 0.7);
+            background: rgba(15, 23, 42, 0.72);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        /* Gradient Text */
+        /* Festive Gradient Text (Crimson to Holiday Gold) */
         .text-gradient {
             background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            background-image: linear-gradient(to right, #8b5cf6, #f43f5e);
+            background-image: linear-gradient(to right, #ef4444, #fbbf24);
         }
         
         .text-gradient-alt {
             background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            background-image: linear-gradient(to right, #10b981, #3b82f6);
+            background-image: linear-gradient(to right, #10b981, #fbbf24);
         }
 
         /* Project Card Hover Effect */
@@ -110,7 +110,7 @@
         .project-card:hover {
             transform: translateY(-10px) scale(1.02);
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
-            border-color: rgba(139, 92, 246, 0.5); 
+            border-color: rgba(251, 191, 36, 0.5); 
         }
 
         /* Skill Card Hover */
@@ -119,28 +119,68 @@
         }
         .skill-card:hover {
             transform: translateY(-5px);
-            background: rgba(38, 38, 38, 0.9);
+            background: rgba(31, 41, 55, 0.9);
         }
 
-        /* Neon Glow Utility */
-        .glow-primary { box-shadow: 0 0 15px rgba(139, 92, 246, 0.5); }
+        /* Festive Glow Utility */
+        .glow-primary { box-shadow: 0 0 15px rgba(239, 68, 68, 0.5); }
+
+        /* Twinkling Christmas Fairy Lights */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.45; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+        .fairy-light {
+            animation: twinkle 2.4s ease-in-out infinite;
+        }
+
+        /* Goofy Wiggle Animation for Santa Cap Upper Tip */
+        @keyframes goofyWiggle {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            20% { transform: rotate(16deg) scale(1.05, 0.95); }
+            40% { transform: rotate(-12deg) scale(0.95, 1.06); }
+            60% { transform: rotate(10deg) scale(1.03, 0.97); }
+            80% { transform: rotate(-6deg) scale(0.98, 1.02); }
+        }
+        .santa-cap-tip {
+            transform-origin: 26px 24px;
+            animation: goofyWiggle 2.2s ease-in-out infinite;
+        }
     </style>
 </head>
 
 <body class="antialiased selection:bg-brand-primary selection:text-white">
 
+    <!-- Subtle Festive Fairy Lights Garland at Top Edge -->
+    <div class="fixed top-0 left-0 w-full flex justify-around items-start pointer-events-none z-[60] px-4 overflow-hidden">
+        <span class="w-2 h-2 rounded-full bg-red-500 shadow-[0_0_10px_#ef4444] fairy-light" style="animation-delay: 0s;"></span>
+        <span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_10px_#fbbf24] fairy-light" style="animation-delay: 0.4s;"></span>
+        <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#10b981] fairy-light" style="animation-delay: 0.8s;"></span>
+        <span class="w-2 h-2 rounded-full bg-red-500 shadow-[0_0_10px_#ef4444] fairy-light" style="animation-delay: 1.2s;"></span>
+        <span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_10px_#fbbf24] fairy-light" style="animation-delay: 1.6s;"></span>
+        <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#10b981] fairy-light hidden sm:inline-block" style="animation-delay: 2.0s;"></span>
+        <span class="w-2 h-2 rounded-full bg-red-500 shadow-[0_0_10px_#ef4444] fairy-light hidden md:inline-block" style="animation-delay: 0.3s;"></span>
+        <span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_10px_#fbbf24] fairy-light hidden md:inline-block" style="animation-delay: 0.9s;"></span>
+        <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#10b981] fairy-light hidden lg:inline-block" style="animation-delay: 1.5s;"></span>
+        <span class="w-2 h-2 rounded-full bg-red-500 shadow-[0_0_10px_#ef4444] fairy-light hidden lg:inline-block" style="animation-delay: 2.1s;"></span>
+    </div>
+
     <!-- Background Elements -->
     <div class="fixed inset-0 w-full h-full z-[-1] overflow-hidden pointer-events-none">
         <div class="absolute top-0 left-1/4 w-96 h-96 bg-brand-primary/20 rounded-full mix-blend-screen filter blur-3xl opacity-30 animate-blob will-change-transform"></div>
-        <div class="absolute top-0 right-1/4 w-96 h-96 bg-brand-accent/20 rounded-full mix-blend-screen filter blur-3xl opacity-30 animate-blob animation-delay-2000 will-change-transform"></div>
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-brand-accent/20 rounded-full mix-blend-screen filter blur-3xl opacity-25 animate-blob animation-delay-2000 will-change-transform"></div>
         <div class="absolute -bottom-32 left-1/2 w-96 h-96 bg-brand-secondary/20 rounded-full mix-blend-screen filter blur-3xl opacity-30 animate-blob animation-delay-4000 will-change-transform"></div>
     </div>
+
+    <!-- Gentle Falling Snow Canvas -->
+    <canvas id="snow-canvas" class="fixed inset-0 w-full h-full z-[1] pointer-events-none"></canvas>
 
     <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
         <div class="max-w-7xl mx-auto px-6 py-4">
             <div class="glass rounded-2xl flex items-center justify-between px-6 py-3">
-                <a href="#" class="text-2xl font-display font-bold tracking-tighter">
-                    <span class="text-white">Aayush</span><span class="text-brand-primary">.DataLab</span>
+                <a href="#" class="text-2xl font-display font-bold tracking-tighter flex items-center gap-2">
+                    <span><span class="text-white">Aayush</span><span class="text-brand-primary">.DataLab</span></span>
+                    <i class="fa-regular fa-snowflake text-sm text-brand-accent animate-spin" style="animation-duration: 12s;"></i>
                 </a>
                 
                 <!-- Desktop Menu -->
@@ -152,7 +192,7 @@
 
                 <!-- Contact Button -->
                 <div class="hidden md:block">
-                    <a href="#contact" class="px-5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white font-medium hover:bg-brand-primary hover:border-brand-primary transition-all duration-300 hover:shadow-[0_0_25px_rgba(139,92,246,0.5)] hover:scale-110 hover:backdrop-blur-xl inline-flex items-center">
+                    <a href="#contact" class="px-5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white font-medium hover:bg-brand-primary hover:border-brand-primary transition-all duration-300 hover:shadow-[0_0_25px_rgba(239,68,68,0.5)] hover:scale-110 hover:backdrop-blur-xl inline-flex items-center">
                         Let's Talk <i class="fa-solid fa-arrow-right ml-2"></i>
                     </a>
                 </div>
@@ -180,11 +220,32 @@
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <!-- Hero Content -->
             <div class="space-y-8 z-10 gs-reveal">
-                <div class="inline-block px-4 py-1.5 rounded-full glass border border-white/10 text-sm font-medium text-brand-secondary mb-4">
-                    <i class="fa-solid fa-circle-dot text-xs mr-2 animate-pulse"></i> Available for Hire
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-brand-accent/30 text-sm font-medium text-brand-secondary mb-4 shadow-[0_0_15px_rgba(251,191,36,0.12)]">
+                    <i class="fa-solid fa-circle-dot text-xs animate-pulse"></i> Available for Hire
+                    <span class="text-white/20">|</span>
+                    <span class="text-brand-accent text-xs font-semibold"><i class="fa-solid fa-candy-cane mr-1"></i> Season's Greetings</span>
                 </div>
                 <h1 class="text-5xl md:text-7xl font-display font-bold leading-tight">
-                    Hi, I'm <br/>
+                    <span class="relative inline-block">
+                        <!-- Animated Santa Cap on "H" -->
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"
+                             class="absolute -top-5 -left-3 md:-top-7 md:-left-4 w-11 h-11 md:w-16 md:h-16 pointer-events-none select-none -rotate-12 drop-shadow-[0_4px_8px_rgba(0,0,0,0.45)] overflow-visible"
+                             aria-hidden="true">
+                            <!-- Animated Goofy Upper Tail & Pom-Pom -->
+                            <g class="santa-cap-tip">
+                                <path d="M22 26 C29 9 46 8 54 21 C56 24 52 28 48 25 C42 20 35 23 32 32 Z" fill="#dc2626"/>
+                                <path d="M24 25 C31 12 44 11 51 20" stroke="#f87171" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                                <circle cx="54" cy="24" r="6" fill="#ffffff"/>
+                                <circle cx="52.5" cy="22.5" r="2" fill="#e5e7eb"/>
+                            </g>
+                            <!-- Main Red Cap Base -->
+                            <path d="M12 46 C13 31 20 20 29 19 C35 24 37 35 38 46 Z" fill="#ef4444"/>
+                            <!-- Fluffy White Brim -->
+                            <rect x="8" y="43" width="34" height="9" rx="4.5" fill="#ffffff"/>
+                            <circle cx="13" cy="47.5" r="4.5" fill="#ffffff"/>
+                            <circle cx="25" cy="46.5" r="5" fill="#ffffff"/>
+                            <circle cx="37" cy="47.5" r="4.5" fill="#ffffff"/>
+                        </svg>H</span>i, I'm <br/>
                     <span class="text-gradient">Aayush Dwivedi</span>
                 </h1>
                 <p class="text-lg md:text-xl text-gray-400 max-w-lg font-light leading-relaxed">
@@ -192,14 +253,14 @@
                 </p>
                 
                 <div class="flex flex-wrap gap-4 pt-4 items-center">
-                    <a href="#projects" class="px-8 py-4 rounded-xl bg-brand-primary text-white font-semibold hover:bg-purple-600 transition-all duration-300 shadow-lg hover:shadow-[0_0_30px_rgba(139,92,246,0.6)] hover:scale-105 hover:backdrop-blur-xl flex items-center group">
+                    <a href="#projects" class="px-8 py-4 rounded-xl bg-brand-primary text-white font-semibold hover:bg-red-600 transition-all duration-300 shadow-lg hover:shadow-[0_0_30px_rgba(239,68,68,0.6)] hover:scale-105 hover:backdrop-blur-xl flex items-center group">
                         View Projects <i class="fa-solid fa-arrow-down ml-3 group-hover:translate-y-1 transition-transform"></i>
                     </a>
                     <div class="flex space-x-3 items-center ml-4 group">
                         <a href="https://www.linkedin.com/in/aayush-dwivedi-b61175287" target="_blank" rel="noopener noreferrer" data-cursor-color="0, 119, 181" class="w-14 h-14 rounded-full glass flex items-center justify-center text-gray-400 hover:text-[#0A66C2] hover:border-[#0A66C2] transition-all duration-300 hover:scale-110 hover:shadow-[0_0_20px_rgba(10,102,194,0.4)] hover:bg-white/10 group-hover:opacity-40 group-hover:blur-[2px] hover:!opacity-100 hover:!blur-none">
                             <i class="fa-brands fa-linkedin-in text-xl"></i>
                         </a>
-                        <a href="https://github.com/AayushDwivedi15" target="_blank" rel="noopener noreferrer" class="w-14 h-14 rounded-full glass flex items-center justify-center text-gray-400 hover:text-white hover:border-brand-primary transition-all duration-300 hover:scale-110 hover:shadow-[0_0_20px_rgba(139,92,246,0.4)] hover:bg-white/10 group-hover:opacity-40 group-hover:blur-[2px] hover:!opacity-100 hover:!blur-none">
+                        <a href="https://github.com/AayushDwivedi15" target="_blank" rel="noopener noreferrer" class="w-14 h-14 rounded-full glass flex items-center justify-center text-gray-400 hover:text-white hover:border-brand-accent transition-all duration-300 hover:scale-110 hover:shadow-[0_0_20px_rgba(251,191,36,0.4)] hover:bg-white/10 group-hover:opacity-40 group-hover:blur-[2px] hover:!opacity-100 hover:!blur-none">
                             <i class="fa-brands fa-github text-xl"></i>
                         </a>
                     </div>
@@ -209,20 +270,20 @@
             <!-- Abstract Visual -->
             <div class="relative hidden lg:flex justify-center items-center gs-reveal h-[500px]">
                 <div class="relative w-full h-full animate-float">
-                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full bg-brand-surface border border-white/10 flex items-center justify-center shadow-[0_0_50px_rgba(139,92,246,0.3)] z-20 glass">
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full bg-brand-surface border border-brand-accent/30 flex items-center justify-center shadow-[0_0_50px_rgba(239,68,68,0.3)] z-20 glass">
                         <i class="fa-solid fa-database text-4xl text-brand-primary"></i>
                     </div>
-                    <div class="absolute top-1/4 left-1/4 w-16 h-16 rounded-2xl bg-brand-surfaceLight flex items-center justify-center border border-white/5 transform -rotate-12 shadow-lg glass">
+                    <div class="absolute top-1/4 left-1/4 w-16 h-16 rounded-2xl bg-brand-surfaceLight flex items-center justify-center border border-white/10 transform -rotate-12 shadow-lg glass">
                         <i class="fa-solid fa-table text-2xl text-green-400"></i>
                     </div>
-                    <div class="absolute bottom-1/4 right-1/4 w-20 h-20 rounded-2xl bg-brand-surfaceLight flex items-center justify-center border border-white/5 transform rotate-12 shadow-lg glass">
+                    <div class="absolute bottom-1/4 right-1/4 w-20 h-20 rounded-2xl bg-brand-surfaceLight flex items-center justify-center border border-white/10 transform rotate-12 shadow-lg glass">
                         <i class="fa-solid fa-chart-pie text-3xl text-yellow-400"></i>
                     </div>
-                    <div class="absolute top-1/3 right-1/4 w-14 h-14 rounded-full bg-brand-surfaceLight flex items-center justify-center border border-white/5 shadow-lg glass">
+                    <div class="absolute top-1/3 right-1/4 w-14 h-14 rounded-full bg-brand-surfaceLight flex items-center justify-center border border-white/10 shadow-lg glass">
                         <i class="fa-solid fa-code text-xl text-brand-accent"></i>
                     </div>
-                    <svg class="absolute inset-0 w-full h-full z-10 pointer-events-none" style="opacity: 0.3;">
-                        <path d="M150,150 Q 250,250 350,150" stroke="#8b5cf6" stroke-width="2" fill="none" stroke-dasharray="5,5" />
+                    <svg class="absolute inset-0 w-full h-full z-10 pointer-events-none" style="opacity: 0.35;">
+                        <path d="M150,150 Q 250,250 350,150" stroke="#ef4444" stroke-width="2" fill="none" stroke-dasharray="5,5" />
                         <path d="M350,350 Q 250,250 150,350" stroke="#10b981" stroke-width="2" fill="none" stroke-dasharray="5,5" />
                     </svg>
                 </div>
@@ -246,7 +307,7 @@
                     
                     <div class="pt-8 flex flex-col sm:flex-row gap-6 justify-center w-full max-w-2xl mx-auto">
                         <!-- Projects Button -->
-                        <a href="#projects" data-cursor-color="139, 92, 246" class="glass px-8 py-6 rounded-xl border border-white/5 text-center shadow-lg sm:w-1/2 cursor-pointer hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(139,92,246,0.2)] hover:border-brand-primary/50 transition-all duration-300 group block relative z-10">
+                        <a href="#projects" data-cursor-color="239, 68, 68" class="glass px-8 py-6 rounded-xl border border-white/5 text-center shadow-lg sm:w-1/2 cursor-pointer hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(239,68,68,0.2)] hover:border-brand-primary/50 transition-all duration-300 group block relative z-10">
                             <h4 class="text-4xl font-bold text-white mb-2 group-hover:text-brand-primary transition-colors duration-300"><i class="fa-solid fa-laptop-code text-brand-primary text-2xl mr-2 group-hover:scale-110 transition-transform"></i>10+</h4>
                             <p class="text-sm text-gray-400 group-hover:text-white font-semibold tracking-wider uppercase transition-colors duration-300">Practical Projects</p>
                         </a>
@@ -302,7 +363,7 @@
 
             <!-- Extra Skills with Confetti/Popout -->
             <div class="relative group cursor-pointer inline-block mt-12 gs-reveal">
-                <div class="glass px-6 py-3 rounded-xl border border-white/10 z-20 relative flex items-center gap-2 group-hover:bg-white/5 group-hover:scale-95 group-hover:shadow-[0_0_25px_rgba(139,92,246,0.5)] group-hover:border-brand-primary/60 transition-all duration-300">
+                <div class="glass px-6 py-3 rounded-xl border border-white/10 z-20 relative flex items-center gap-2 group-hover:bg-white/5 group-hover:scale-95 group-hover:shadow-[0_0_25px_rgba(251,191,36,0.45)] group-hover:border-brand-accent/60 transition-all duration-300">
                     <i class="fa-solid fa-plus text-brand-primary group-hover:rotate-90 transition-transform duration-300"></i> Extra Skills
                 </div>
                 
@@ -420,7 +481,7 @@
         <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center w-full max-w-md sm:max-w-none px-6">
             <!-- Email Button -->
             <a href="mailto:dwivediaayush66@gmail.com" 
-               class="px-8 py-4 rounded-xl bg-brand-primary text-white font-semibold hover:bg-purple-600 transition-all duration-300 shadow-[0_0_20px_rgba(139,92,246,0.4)] hover:shadow-[0_0_30px_rgba(139,92,246,0.6)] hover:-translate-y-1 flex items-center justify-center">
+               class="px-8 py-4 rounded-xl bg-brand-primary text-white font-semibold hover:bg-red-600 transition-all duration-300 shadow-[0_0_20px_rgba(239,68,68,0.4)] hover:shadow-[0_0_30px_rgba(239,68,68,0.6)] hover:-translate-y-1 flex items-center justify-center">
                 <i class="fa-solid fa-envelope mr-3"></i> Email Me
             </a>
             
@@ -631,8 +692,8 @@
         let points = [];
         const numPoints = 15; // Length of tail
         
-        let currentColor = { r: 139, g: 92, b: 246 }; // Default Purple
-        let targetColor = { r: 139, g: 92, b: 246 };
+        let currentColor = { r: 251, g: 191, b: 36 }; // Default Festive Gold
+        let targetColor = { r: 251, g: 191, b: 36 };
 
         for (let i = 0; i < numPoints; i++) points.push({ x: mouse.x, y: mouse.y });
 
@@ -647,7 +708,7 @@
                 const [r, g, b] = colorStr.split(',').map(Number);
                 targetColor = { r, g, b };
             } else {
-                targetColor = { r: 139, g: 92, b: 246 }; // Back to purple
+                targetColor = { r: 251, g: 191, b: 36 }; // Back to festive gold
             }
         });
 
@@ -722,6 +783,61 @@
         }
 
         animateCursor();
+
+        // 7. GENTLE CHRISTMAS SNOWFALL ANIMATION (60FPS Optimized)
+        const snowCanvas = document.getElementById('snow-canvas');
+        const snowCtx = snowCanvas.getContext('2d');
+        let snowW = window.innerWidth;
+        let snowH = window.innerHeight;
+        snowCanvas.width = snowW;
+        snowCanvas.height = snowH;
+
+        window.addEventListener('resize', () => {
+            snowW = window.innerWidth;
+            snowH = window.innerHeight;
+            snowCanvas.width = snowW;
+            snowCanvas.height = snowH;
+        });
+
+        const snowflakes = [];
+        const flakeCount = window.innerWidth < 768 ? 35 : 70;
+
+        for (let i = 0; i < flakeCount; i++) {
+            snowflakes.push({
+                x: Math.random() * snowW,
+                y: Math.random() * snowH,
+                r: Math.random() * 2.2 + 0.8,
+                speedY: Math.random() * 0.8 + 0.35,
+                speedX: Math.random() * 0.5 - 0.25,
+                opacity: Math.random() * 0.5 + 0.25
+            });
+        }
+
+        function animateSnow() {
+            snowCtx.clearRect(0, 0, snowW, snowH);
+
+            for (let i = 0; i < snowflakes.length; i++) {
+                const f = snowflakes[i];
+                snowCtx.beginPath();
+                snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                snowCtx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+                snowCtx.fill();
+
+                f.y += f.speedY;
+                f.x += f.speedX + Math.sin(f.y * 0.01) * 0.2;
+
+                if (f.y > snowH + 5) {
+                    f.y = -5;
+                    f.x = Math.random() * snowW;
+                }
+                if (f.x > snowW + 5) f.x = -5;
+                if (f.x < -5) f.x = snowW + 5;
+            }
+
+            requestAnimationFrame(animateSnow);
+        }
+
+        animateSnow();
     </script>
 </body>
 </html>
